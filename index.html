@@ -208,6 +208,14 @@ section{padding:clamp(80px,12vw,160px) var(--pad)}
 .work.plain .big{font-family:var(--en);font-weight:200;font-size:clamp(54px,6vw,92px);line-height:.9;letter-spacing:-.04em;color:var(--coral)}
 .w-a{grid-column:span 8;min-height:520px}.w-b{grid-column:span 4}.w-c{grid-column:span 4}.w-d{grid-column:span 4}.w-e{grid-column:span 4}
 .w-f{grid-column:span 12;min-height:420px}
+.voices{background:var(--paper)}
+.vo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vo{background:#fff;border-radius:22px;padding:34px 32px 28px;display:flex;flex-direction:column;min-height:260px}
+.vo .qm{font-family:var(--en);font-size:72px;line-height:.6;color:var(--coral);height:34px}
+.vo blockquote{font-size:clamp(20px,1.9vw,27px);font-weight:700;line-height:1.45;letter-spacing:-.02em;margin-top:14px}
+.vo figcaption{margin-top:auto;padding-top:22px;border-top:1px solid var(--lineD);font-size:14px}
+.vo figcaption .en{font-size:12px;margin-top:3px}
+@media(max-width:860px){.vo-grid{grid-template-columns:1fr}.vo{min-height:0}}
 .note{font-size:12px;color:var(--mute);margin-top:18px}
 @media(max-width:960px){.works-grid>*{grid-column:span 12!important}.w-a{min-height:420px}}
 
@@ -687,6 +695,20 @@ footer{background:var(--ink);color:#bdb7ae;padding:60px var(--pad) 40px;font-siz
 </section>
 
 <!-- 6-2. WORRIES -->
+<section class="voices" id="voices">
+  <div class="sec-head">
+    <h2 class="rv">함께한 분들이<br><span class="coral">자주 해 주신 말.</span><span class="en">What our clients tell us most</span></h2>
+    <p class="rv d1">리슨스튜디오와 일해 본 분들이 끝나고 자주 해 주신 이야기를 모았어요.
+      <span class="en">The words we hear most often after a project.</span></p>
+  </div>
+  <div class="vo-grid">
+    <figure class="vo rv"><span class="qm">“</span><blockquote>일을 정말 잘해요.<br>하나하나 꼼꼼하게 챙겨 줘요.</blockquote><figcaption><b>꼼꼼함</b><span class="en">Thorough, down to the last detail</span></figcaption></figure>
+    <figure class="vo rv d1"><span class="qm">“</span><blockquote>디자인이 너무 좋아요.</blockquote><figcaption><b>디자인</b><span class="en">Design that looks right</span></figcaption></figure>
+    <figure class="vo rv d2"><span class="qm">“</span><blockquote>저희 상황에 맞게<br>잘 맞춰 주세요.</blockquote><figcaption><b>맞춤</b><span class="en">Fits the way you work</span></figcaption></figure>
+  </div>
+  <p class="note">※ 고객분들께 들은 말을 모아 옮겼어요.</p>
+</section>
+
 <section class="worry-sec" id="worries" style="background:var(--paper2)">
   <div class="sec-head">
     <h2 class="rv">이런 고민,<br><span class="coral">있으세요?</span><span class="en">Sound familiar?</span></h2>
