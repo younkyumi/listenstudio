@@ -884,10 +884,10 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     if(!f.elements['개인정보 동의'].checked){ err('개인정보 수집·이용 동의에 체크해 주세요.'); return; }
     const d=collect();
     const who=d['이름']+(d['회사·브랜드']?' / '+d['회사·브랜드']:'');
-    const payload=Object.assign({_subject:'[리슨스튜디오 의뢰서] '+who,_template:'table',_captcha:'false',_replyto:d['이메일']},d);
+    const payload=Object.assign({access_key:'ccd592f6-7425-45ab-ba5c-5c4b21455204',subject:'[리슨스튜디오 의뢰서] '+who,from_name:'리슨스튜디오 홈페이지',replyto:d['이메일'],botcheck:''},d);
     btn.disabled=true; btn.firstChild.textContent='보내는 중… ';
     try{
-      const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||String(j.success)==='false') throw new Error(j.message||r.status);
       box.classList.add('sent'); box.scrollIntoView({behavior:'smooth',block:'center'});
