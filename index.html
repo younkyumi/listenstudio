@@ -781,7 +781,7 @@ footer{background:var(--ink);color:#bdb7ae;padding:60px var(--pad) 40px;font-siz
             <label class="field"><small>이름 <em>*</em></small><input type="text" name="이름" required autocomplete="name"></label>
             <label class="field"><small>회사 · 브랜드</small><input type="text" name="회사·브랜드" autocomplete="organization"></label>
             <label class="field"><small>이메일 <em>*</em></small><input type="email" name="이메일" required autocomplete="email" placeholder="name@example.com"></label>
-            <label class="field"><small>휴대폰 <em>*</em></small><input type="tel" name="휴대폰" required autocomplete="tel" placeholder="010-0000-0000"></label>
+            <label class="field"><small>휴대폰 <em>*</em></small><input type="tel" name="휴대폰" required autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></label>
           </div>
           <div class="mt"><small style="display:block;font-size:12px;font-weight:700;margin:0 0 6px 2px">편한 연락 방법</small><div class="opts" data-name="편한 연락 방법"><label><input type="checkbox" name="편한 연락 방법" value="전화"><span>전화</span></label><label><input type="checkbox" name="편한 연락 방법" value="문자"><span>문자</span></label><label><input type="checkbox" name="편한 연락 방법" value="카카오톡"><span>카카오톡</span></label><label><input type="checkbox" name="편한 연락 방법" value="이메일"><span>이메일</span></label></div></div>
         </div></div>
@@ -825,6 +825,22 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     return data;
   }
   function err(t){ msg.className='msg err'; msg.innerHTML=t; }
+  const tel=f.elements['휴대폰'];
+  function fmtTel(v){
+    const d=v.replace(/\D/g,'').slice(0,11);
+    if(d.startsWith('02')){
+      if(d.length<=2) return d;
+      if(d.length<=5) return d.slice(0,2)+'-'+d.slice(2);
+      if(d.length<=9) return d.slice(0,2)+'-'+d.slice(2,d.length-4)+'-'+d.slice(-4);
+      return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6,10);
+    }
+    if(/^1[5-9]/.test(d)&&d.length<=8) return d.length<=4?d:d.slice(0,4)+'-'+d.slice(4);
+    if(d.length<=3) return d;
+    if(d.length<=6) return d.slice(0,3)+'-'+d.slice(3);
+    if(d.length<=10) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+    return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+  }
+  tel.addEventListener('input',()=>{ tel.value=fmtTel(tel.value); });
   f.addEventListener('submit',async e=>{
     e.preventDefault(); msg.className='msg';
     if(f._honey.value) return;
