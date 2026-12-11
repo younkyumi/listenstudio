@@ -405,6 +405,18 @@ footer{background:var(--ink);color:#bdb7ae;padding:60px var(--pad) 40px;font-siz
 .foot img{height:54px;width:auto;filter:brightness(0) invert(1);opacity:.9}
 .foot h6{font-family:var(--en);font-size:11px;letter-spacing:.2em;color:#fff;font-weight:400;margin-bottom:12px}
 .copy{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--en);font-size:11px;letter-spacing:.12em;opacity:.6}
+.copy{align-items:center}
+.lk{background:none;border:0;color:inherit;font:inherit;min-width:44px;min-height:44px;margin:-14px -12px -14px 0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:.35;font-size:12px;line-height:1}
+.lk:hover,.lk:focus-visible{opacity:.9}
+.lkpop{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(14,14,15,.55);padding:20px}
+.lkpop.on{display:flex}
+.lkbox{background:var(--paper);color:var(--ink);border-radius:16px;padding:24px 22px 20px;width:min(300px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
+.lkbox input{width:100%;font:500 22px var(--en);letter-spacing:.5em;text-align:center;padding:12px 0 12px .5em;border:1px solid var(--lineD);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+.lkbox input:focus{outline:2px solid var(--coral);outline-offset:1px}
+.lkrow{display:flex;gap:8px;margin-top:14px}
+.lkrow button,.lkrow a{flex:1;min-height:44px;border-radius:99px;border:1px solid var(--lineD);background:none;font:500 14px var(--ko);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.lkrow .go{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lkmsg{min-height:20px;margin-top:10px;font-size:13px;color:var(--coral)}
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
 
 /* 스크롤 따라 나타나기 */
@@ -924,8 +936,9 @@ footer{background:var(--ink);color:#bdb7ae;padding:60px var(--pad) 40px;font-siz
     <div><h6>CONTACT</h6>listenstudio.inc@gmail.com<br><a href="https://pf.kakao.com/_bpCxmX/chat" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px">카카오톡 채널 상담</a><br>여성기업 확인 기업<br><a href="listenstudio_profile.pdf" download="리슨스튜디오_회사소개서.pdf" style="color:#fff;text-decoration:underline;text-underline-offset:3px">회사소개서 PDF 받기 ↓</a><br><a href="https://www.youtube.com/@listen_studio_kr" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px">YouTube @listen_studio_kr ↗</a><br><a href="https://www.instagram.com/listenstudio.inc/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Instagram @listenstudio.inc ↗</a></div>
   </div>
   <p class="biz"><span>상호 리슨스튜디오</span><span>대표 윤규미</span><span>사업자등록번호 115-40-01646</span><span>통신판매업 2026-의정부흥선-0098</span></p>
-  <div class="copy"><span>© 2026 LISTEN STUDIO</span><span>STRATEGY · VIRAL · VISUAL</span></div>
+  <div class="copy"><span>© 2026 LISTEN STUDIO</span><span>STRATEGY · VIRAL · VISUAL <button type="button" class="lk" id="lk" aria-label="잠금">🔒</button></span></div>
 </footer>
+<div class="lkpop" id="lkpop" role="dialog" aria-modal="true" aria-label="잠금 해제"><form class="lkbox" id="lkform" autocomplete="off"><input id="lkin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="숫자 4자리"><p class="lkmsg" id="lkmsg" aria-live="polite"></p><div class="lkrow" id="lkrow"><button type="button" id="lkx">닫기</button><button type="submit" class="go">열기</button></div></form></div>
 
 <script>
 const nav=document.getElementById('nav');
@@ -980,6 +993,25 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
       const body=Object.entries(d).map(([k,v])=>k+': '+v).join('\n');
       err('지금 전송이 잘 안 돼요. <a style="text-decoration:underline;font-weight:700" href="mailto:'+TO+'?subject='+encodeURIComponent('[리슨스튜디오 의뢰서] '+who)+'&body='+encodeURIComponent(body)+'">여기를 누르면 적은 내용 그대로 메일 앱에서 보낼 수 있어요.</a>');
     }finally{ btn.disabled=false; btn.firstChild.textContent='의뢰서 보내기 '; }
+  });
+})();
+(function(){
+  const URL_='https://claude.ai/artifact/Ad2Z9rUGdAhFxp857iwc6W', H='5029770933e597ee4cc8e30b17c83a09b4e1f2ac791df3ac7ab27d3d6b0f576a';
+  const pop=document.getElementById('lkpop'), f=document.getElementById('lkform'), inp=document.getElementById('lkin'), msg=document.getElementById('lkmsg'), row=document.getElementById('lkrow');
+  const rowHTML=row.innerHTML;
+  function close(){ pop.classList.remove('on'); }
+  function open(){ inp.value=''; msg.textContent=''; row.innerHTML=rowHTML; row.querySelector('#lkx').onclick=close; pop.classList.add('on'); setTimeout(()=>inp.focus(),30); }
+  document.getElementById('lk').addEventListener('click',open);
+  document.getElementById('lkx').onclick=close;
+  pop.addEventListener('click',e=>{ if(e.target===pop) close(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  inp.addEventListener('input',()=>{ inp.value=inp.value.replace(/\D/g,'').slice(0,4); msg.textContent=''; });
+  async function hex(s){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+  window.__lkGo=function(){ const w=window.open(URL_,'_blank','noopener'); row.innerHTML='<a class="go" href="'+URL_+'" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>'; return w; };
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    let ok=false; try{ ok=(await hex('listenstudio-log:'+inp.value))===H; }catch(x){}
+    if(ok){ window.__lkGo(); } else { msg.textContent='아니에요'; inp.value=''; inp.focus(); }
   });
 })();
 </script>
